@@ -70,7 +70,12 @@ impl TreeSpace {
 
         // Return whether the total area fits in bounds
         let area_test = area_count <= self.area();
-        println!("Grid area: {}, Presents area: {}, Can it fit? {}", self.area(), area_count, area_test);
+        println!(
+            "Grid area: {}, Presents area: {}, Can it fit? {}",
+            self.area(),
+            area_count,
+            area_test
+        );
         area_test
     }
 }
@@ -89,7 +94,10 @@ impl From<&str> for TreeSpace {
         let num_shapes: [usize; 6] =
             array::from_fn(|_| usize::from_str_radix(split.next().unwrap(), 10).unwrap());
 
-        Self { grid, num_each_shape: num_shapes }
+        Self {
+            grid,
+            num_each_shape: num_shapes,
+        }
     }
 }
 

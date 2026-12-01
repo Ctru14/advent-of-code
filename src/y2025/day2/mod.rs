@@ -105,7 +105,7 @@ fn parse_range_str(range: &str) -> Option<RangeInclusive<u64>> {
 
 #[cfg(test)]
 mod test {
-    use crate::day2::is_n_repeated_sequence;
+    use crate::y2025::day2::is_n_repeated_sequence;
 
     #[test]
     fn test_any_repeated() {

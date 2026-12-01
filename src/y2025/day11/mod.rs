@@ -135,7 +135,7 @@ fn construct_servers<'a>(input: &'a str) -> HashMap<&'a str, Server<'a>> {
     map
 }
 
-fn print_servers(servers: &HashMap<&str, Server>) {
+fn _print_servers(servers: &HashMap<&str, Server>) {
     println!("Servers ({}):", servers.len());
     for server in servers {
         println!("{:?}", server);

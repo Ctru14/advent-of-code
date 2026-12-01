@@ -1,27 +1,39 @@
-mod day1;
-mod day10;
-mod day11;
-mod day12;
-mod day2;
-mod day3;
-mod day4;
-mod day5;
-mod day6;
-mod day7;
-mod day8;
-mod day9;
+use std::env;
+
+mod y2025;
+
+fn print_usage() {
+    println!("Usage: advent-of-code <YYYY> <DD>");
+}
 
 fn main() {
-    day1::solve_day1();
-    day2::solve_day2();
-    day3::solve_day3();
-    day4::solve_day4();
-    day5::solve_day5();
-    day6::solve_day6();
-    day7::solve_day7();
-    day8::solve_day8();
-    day9::solve_day9();
-    day10::solve_day10();
-    day11::solve_day11();
-    day12::solve_day12();
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() != 3 {
+        print_usage();
+        return;
+    }
+
+    match &args[1] {
+        y if y == "2025" => match &args[2] {
+            d if d == "1" => y2025::day1::solve_day1(),
+            d if d == "2" => y2025::day2::solve_day2(),
+            d if d == "3" => y2025::day3::solve_day3(),
+            d if d == "4" => y2025::day4::solve_day4(),
+            d if d == "5" => y2025::day5::solve_day5(),
+            d if d == "6" => y2025::day6::solve_day6(),
+            d if d == "7" => y2025::day7::solve_day7(),
+            d if d == "8" => y2025::day8::solve_day8(),
+            d if d == "9" => y2025::day9::solve_day9(),
+            d if d == "10" => y2025::day10::solve_day10(),
+            d if d == "11" => y2025::day11::solve_day11(),
+            d if d == "12" => y2025::day12::solve_day12(),
+            _ => {
+                print_usage();
+            }
+        },
+        _ => {
+            print_usage();
+        }
+    }
 }

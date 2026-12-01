@@ -58,10 +58,10 @@ fn track_circuits(
     let mut num_circuits: usize = 0;
     let mut connections_made: usize = 0;
     let mut circuits_after_target: Vec<Vec<usize>> = Vec::new();
-    let mut num_active_circuits = 0;
-    let mut one_circuit = false;
+    let mut _num_active_circuits = 0;
+    let mut _one_circuit = false;
 
-    'outer: for (idx, connection) in connections.iter().enumerate() {
+    '_outer: for (idx, connection) in connections.iter().enumerate() {
         let b1_idx = connection.box1_idx;
         let b2_idx = connection.box2_idx;
         println!(
@@ -80,7 +80,7 @@ fn track_circuits(
                 //     num_circuits, &circuits[num_circuits]
                 // );
                 num_circuits += 1;
-                num_active_circuits += 1;
+                _num_active_circuits += 1;
                 connections_made += 1;
             }
             (None, Some(c2)) => {
@@ -119,7 +119,7 @@ fn track_circuits(
                     //     circuits[c1].len(),
                     //     circuits[c1]
                     // );
-                    num_active_circuits -= 1;
+                    _num_active_circuits -= 1;
                     connections_made += 1;
                 } else {
                     // Do nothing
@@ -258,7 +258,7 @@ fn _populate_shortest_connections<'a>(boxes: &'a mut Vec<JunctionBox>) {
 
 fn parse_input(input: &str) -> Vec<JunctionBox> {
     let mut out: Vec<JunctionBox> = Vec::with_capacity(1000);
-    let mut idx: usize = 0;
+    let mut _idx: usize = 0;
 
     for line in input.trim().lines() {
         // Parse x,y,z coordinates from input
@@ -273,19 +273,19 @@ fn parse_input(input: &str) -> Vec<JunctionBox> {
             // connected_to: None,
             circuit_num: None,
         });
-        idx += 1;
+        _idx += 1;
     }
 
     out
 }
 
-fn print_boxes(boxes: &Vec<JunctionBox>) {
+fn _print_boxes(boxes: &Vec<JunctionBox>) {
     for jbox in boxes {
         println!("{:?}", jbox);
     }
 }
 
-fn print_connections(connections: &Vec<Connection>) {
+fn _print_connections(connections: &Vec<Connection>) {
     for connection in connections {
         println!("{:?}", connection);
     }

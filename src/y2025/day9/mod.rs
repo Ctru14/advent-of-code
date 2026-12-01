@@ -160,21 +160,21 @@ fn largest_constrained_area(
     lines: &Vec<Line>,
 ) -> (usize, u64) {
     let mut max_area = 0;
-    let mut p1: usize = 0;
-    let mut p2: usize = 0;
+    let mut _p1: usize = 0;
+    let mut _p2: usize = 0;
     let mut idx = 0;
 
     for (i, area) in areas.iter().enumerate() {
         // println!("Checking area[{}]: {}", i, area.area);
         if is_rectangle_within_polygon(&points[area.p1_idx], &points[area.p2_idx], &squares, lines)
         {
-            p1 = area.p1_idx;
-            p2 = area.p2_idx;
+            _p1 = area.p1_idx;
+            _p2 = area.p2_idx;
             max_area = area.area;
             idx = i;
             println!(
                 "Largest constrained area found: {}:{:?} * {}:{:?} = {}",
-                p1, points[area.p1_idx], p2, points[area.p2_idx], area.area
+                _p1, points[area.p1_idx], _p2, points[area.p2_idx], area.area
             );
             break;
         }
@@ -206,7 +206,7 @@ fn is_rectangle_within_polygon(
     p1: &Point,
     p2: &Point,
     squares: &Vec<Vec<Square>>,
-    lines: &Vec<Line>,
+    _lines: &Vec<Line>,
 ) -> bool {
     // Check using the map
     let mut map_check = true;
@@ -267,7 +267,7 @@ fn get_areas(points: &Vec<Point>) -> Vec<Area> {
 }
 
 /// Brute force gets the largest area from any combination of points
-fn largest_area(points: &Vec<Point>) -> u64 {
+fn _largest_area(points: &Vec<Point>) -> u64 {
     let mut max_area: u64 = 0;
     let count = points.len();
 
@@ -519,7 +519,7 @@ fn print_squares(squares: &Vec<Vec<Square>>) {
     }
 }
 
-fn test_points(points: &Vec<Point>, x_map: &Vec<u64>, y_map: &Vec<u64>) {
+fn _test_points(points: &Vec<Point>, x_map: &Vec<u64>, y_map: &Vec<u64>) {
     for point in points {
         assert_eq!(x_map[point.map_x], point.x);
         assert_eq!(y_map[point.map_y], point.y);
@@ -527,7 +527,7 @@ fn test_points(points: &Vec<Point>, x_map: &Vec<u64>, y_map: &Vec<u64>) {
     println!("Points pass");
 }
 
-fn test_map_monotonic(map: &Vec<u64>) {
+fn _test_map_monotonic(map: &Vec<u64>) {
     for i in 0..map.len() {
         for j in 0..i {
             assert!(map[i] > map[j]);
