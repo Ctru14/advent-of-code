@@ -1,6 +1,7 @@
 use std::env;
 
 mod y2025;
+mod y2026;
 
 fn print_usage() {
     println!("Usage: advent-of-code <YYYY> <DD>");
@@ -28,6 +29,12 @@ fn main() {
             d if d == "10" => y2025::day10::solve_day10(),
             d if d == "11" => y2025::day11::solve_day11(),
             d if d == "12" => y2025::day12::solve_day12(),
+            _ => {
+                print_usage();
+            }
+        },
+        y if y == "2026" => match &args[2] {
+            d if d == "1" => y2026::day1::solve_day1(),
             _ => {
                 print_usage();
             }
