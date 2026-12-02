@@ -35,6 +35,7 @@ fn main() {
         },
         y if y == "2026" => match &args[2] {
             d if d == "1" => y2026::day1::solve_day1(),
+            d if d == "2" => y2026::day2::solve_day2(),
             _ => {
                 print_usage();
             }
