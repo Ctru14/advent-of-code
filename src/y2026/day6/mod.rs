@@ -28,7 +28,157 @@ pub(crate) fn solve_day6() {
     // Create a grid from these connections
     let grid = create_grid(side_len, &mut connections);
     let middle = grid[side_len / 2][side_len / 2];
-    println!("\nMiddle light: {:?}", middle.unwrap()); // 887
+    println!("Middle light: {:?}\n", middle.unwrap()); // 887
+
+    // Part 2: Orientation
+    // Find the orientation of the light with ID 2026 based on putting lights 1, 2, and 3 at the following:
+    let light1_target = Point { x: 47, y: 30 };
+    let light2_target = Point { x: 29, y: 59 };
+    let light3_target = Point { x: 56, y: 35 };
+    // TESTS
+    // let light1_target = Point { x: 11, y: 20 };
+    // let light2_target = Point { x: 10, y: 22 };
+    // let light3_target = Point { x: 12, y: 20 };
+
+    let light2026_transformed_position: Point = orientated_position(
+        &connections,
+        &grid,
+        light1_target,
+        light2_target,
+        light3_target,
+        2026,
+    );
+    println!(
+        "\nTransformed light 2026 point: {:?}",
+        light2026_transformed_position
+    ); // 30, 53
+}
+
+// Get the position of the requsted point
+fn orientated_position(
+    connections: &Vec<Light>,
+    grid: &Vec<Vec<Option<usize>>>,
+    light1_target: Point,
+    light2_target: Point,
+    light3_target: Point,
+    id_to_get: usize,
+) -> Point {
+    // Let's check the current positions
+    let light1_pos = connections[1].position(&grid); // (13, 4)
+    let light2_pos = connections[2].position(&grid); // (31, 33)
+    let light3_pos = connections[3].position(&grid); // (4, 9)
+    let light_id_pos = connections[2026].position(&grid); // (30, 27)
+
+    println!(
+        "Light 1: Current position = {:?}, Target position = {:?}",
+        light1_pos, light1_target
+    ); // (13,  4) -> (47, 30)
+    println!(
+        "Light 2: Current position = {:?}, Target position = {:?}",
+        light2_pos, light2_target
+    ); // (31, 33) -> (29, 59)
+    println!(
+        "Light 3: Current position = {:?}, Target position = {:?}",
+        light3_pos, light3_target
+    ); // ( 4,  9) -> (56, 35)
+    println!("Light {}: Current position = {:?}", id_to_get, light_id_pos);
+
+    let from: [[f64; 3]; 3] = [
+        [
+            light1_pos.x as f64,
+            light2_pos.x as f64,
+            light3_pos.x as f64,
+        ],
+        [
+            light1_pos.y as f64,
+            light2_pos.y as f64,
+            light3_pos.y as f64,
+        ],
+        [1.0, 1.0, 1.0],
+    ];
+    // println!("\nFrom:\n{:?}", from);
+    let a = from[0][0];
+    let b = from[0][1];
+    let c = from[0][2];
+    let d = from[1][0];
+    let e = from[1][1];
+    let f = from[1][2];
+    let g = from[2][0];
+    let h = from[2][1];
+    let i = from[2][2];
+
+    let to_mat: [[f64; 3]; 3] = [
+        [
+            light1_target.x as f64,
+            light2_target.x as f64,
+            light3_target.x as f64,
+        ],
+        [
+            light1_target.y as f64,
+            light2_target.y as f64,
+            light3_target.y as f64,
+        ],
+        [1.0, 1.0, 1.0],
+    ];
+    // println!("To:\n{:?}", to_mat);
+
+    // let from_det = from[0][0] * (from[1][1] * from[2][2] - from[1][2] * from[2][1]) - from[0][1] * (from[1][0] * from[2][2] - from[1][2] * from[2][0]) + from[0][2] * (from[1][0] * from[2][1] - from[1][1] * from[2][0]);
+    let from_det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g);
+    // println!("From determinant: {}", from_det);
+
+    let mut from_inv: [[f64; 3]; 3] = [
+        [e * i - f * h, c * h - b * i, b * f - c * e],
+        [f * g - d * i, a * i - c * g, c * d - a * f],
+        [d * h - e * g, b * g - a * h, a * e - b * d],
+    ];
+    // println!("\nFrom inverse (before det):\n{:?}", from_inv);
+    for i in 0..3 {
+        for j in 0..3 {
+            from_inv[i][j] = from_inv[i][j] / from_det;
+        }
+    }
+    // println!("\nFrom inverse:\n{:?}", from_inv);
+
+    let transformation = matrix_multiply(&to_mat, &from_inv);
+    // println!("\nTransform:\n{:?}", transformation);
+    // -1  0  60
+    //  0  1  26
+    //  0  0  1
+
+    let p2026_vec = [light_id_pos.x as f64, light_id_pos.y as f64, 1.0];
+
+    let transformed_p2026 = matrix_vector_multiply(&transformation, &p2026_vec);
+
+    Point {
+        x: transformed_p2026[0] as usize,
+        y: transformed_p2026[1] as usize,
+    }
+}
+
+fn matrix_multiply(a: &[[f64; 3]; 3], b: &[[f64; 3]; 3]) -> [[f64; 3]; 3] {
+    let mut out = [[0.0; 3]; 3];
+
+    for r in 0..3 {
+        for c in 0..3 {
+            for i in 0..3 {
+                out[r][c] += a[r][i] * b[i][c];
+            }
+        }
+    }
+
+    out
+}
+
+fn matrix_vector_multiply(a: &[[f64; 3]; 3], b: &[f64; 3]) -> [f64; 3] {
+    let mut out = [0.0; 3];
+
+    for r in 0..3 {
+        for i in 0..3 {
+            out[r] += a[r][i] * b[i];
+        }
+    }
+
+    out
 }
 
 #[derive(Debug)]
@@ -62,6 +212,20 @@ impl Light {
         grid[point.y][point.x] = Some(self.num);
 
         // println!("Adding point {} to [{}][{}]!", self.num, point.y, point.x);
+    }
+
+    fn position(&self, grid: &Vec<Vec<Option<usize>>>) -> Point {
+        for (y, row) in grid.iter().enumerate() {
+            for (x, light) in row.iter().enumerate() {
+                if let Some(idx) = light
+                    && *idx == self.num
+                {
+                    return Point { x, y };
+                }
+            }
+        }
+
+        panic!("Not found!");
     }
 }
 
