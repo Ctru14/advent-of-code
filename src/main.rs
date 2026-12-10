@@ -41,6 +41,7 @@ fn main() {
             d if d == "5" => y2026::day5::solve_day5(),
             d if d == "6" => y2026::day6::solve_day6(),
             d if d == "7" => y2026::day7::solve_day7(),
+            d if d == "8" => y2026::day8::solve_day8(),
             _ => {
                 print_usage();
             }
